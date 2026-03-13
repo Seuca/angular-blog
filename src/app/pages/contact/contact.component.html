@@ -1,0 +1,98 @@
+<!-- Page Header -->
+<section class="hero page-enter" style="padding: 3.5rem 0;">
+  <div class="container">
+    <h1 class="display-5 fw-bold">
+      <span style="color: var(--color-accent);">Contáctanos</span>
+    </h1>
+    <p class="mt-2" style="color: rgba(255,255,255,0.7);">Responderemos en menos de 24 horas</p>
+  </div>
+</section>
+
+<section class="py-5 page-enter">
+  <div class="container">
+    <div class="row g-5 justify-content-center">
+
+      <!-- Info -->
+      <div class="col-lg-4">
+        <h4 class="mb-4">Información de contacto</h4>
+        <div class="d-flex align-items-start mb-4">
+          <i class="bi bi-envelope-fill fs-4 me-3" style="color: var(--color-accent);"></i>
+          <div>
+            <strong>Email</strong>
+            <p class="text-muted small mb-0">hola&#64;miblog.dev</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-start mb-4">
+          <i class="bi bi-twitter-x fs-4 me-3" style="color: var(--color-accent);"></i>
+          <div>
+            <strong>Twitter / X</strong>
+            <p class="text-muted small mb-0">&#64;miblogdev</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-start">
+          <i class="bi bi-github fs-4 me-3" style="color: var(--color-accent);"></i>
+          <div>
+            <strong>GitHub</strong>
+            <p class="text-muted small mb-0">github.com/miblog</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="col-lg-6">
+        @if (!submitted) {
+          <div class="contact-form">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold">Nombre</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="form.name"
+                       placeholder="Tu nombre" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control"
+                       [(ngModel)]="form.email"
+                       placeholder="tu@email.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Asunto</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="form.subject"
+                       placeholder="¿En qué podemos ayudarte?">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Mensaje</label>
+                <textarea class="form-control"
+                          [(ngModel)]="form.message"
+                          rows="5"
+                          placeholder="Escribe tu mensaje aquí..."></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-accent w-100"
+                        (click)="onSubmit()"
+                        [disabled]="loading || !form.name || !form.email || !form.message">
+                  @if (loading) {
+                    <span class="spinner-border spinner-border-sm me-2"></span>Enviando...
+                  } @else {
+                    <i class="bi bi-send me-2"></i>Enviar mensaje
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="text-center py-5">
+            <div style="font-size: 4rem; color: var(--color-accent);">✓</div>
+            <h3 class="mt-3">¡Mensaje enviado!</h3>
+            <p class="text-muted">Gracias, {{ form.name }}. Te responderemos pronto a {{ form.email }}.</p>
+            <button class="btn btn-accent mt-3" (click)="resetForm()">
+              Enviar otro mensaje
+            </button>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>
